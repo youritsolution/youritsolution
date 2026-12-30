@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SABNEU Terms of Use</title>
+  <meta name="description" content="Terms of Use for SABNEU, a network readiness tester for Apple device deployments.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Your IT Solution</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="content-page">
+      <section class="page-hero">
+        <p class="eyebrow">SABNEU</p>
+        <h1>Terms of Use</h1>
+        <p class="lede">
+          These terms cover the use of SABNEU, a free network readiness tester for Apple device deployments. The two most
+          important points: only run it on networks you are allowed to test, and treat its results as diagnostics, not as a
+          guarantee that a deployment will succeed.
+        </p>
+        <p class="meta">Last updated: December 30, 2026 &middot; Applies to SABNEU for iOS, iPadOS, macOS and Android</p>
+      </section>
+
+      <section class="page-grid page-grid-single">
+        <article class="content-card">
+          <h2>1. Acceptance of Terms</h2>
+          <p>
+            By downloading or using SABNEU, you agree to these Terms of Use. If you do not agree, do not use the app.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>2. License</h2>
+          <p>
+            On Apple platforms the app is licensed to you under Apple's
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">standard License Agreement</a>
+            for apps from the App Store. On Android it is licensed to you under the Google Play Terms of Service. These terms add
+            to whichever applies. If the two disagree, the store's agreement applies.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>3. What the App Does</h2>
+          <p>
+            SABNEU tests whether the network you are currently on can reach the services an Apple device deployment depends on.
+            It connects to the hosts that Apple, Jamf and Microsoft publish in their own documentation &mdash; and, if you enter
+            one, your own MDM instance &mdash; and reports whether each is reachable, whether its certificate validates, and
+            whether network time is correct. It produces a pass, warning or failure for each check and can export a PDF report.
+          </p>
+          <p>
+            It never scans your local network and never enumerates other devices. It contacts only the documented hosts in its
+            catalog plus any instance hostname you type yourself.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>4. You Must Be Allowed to Test the Network</h2>
+          <p>
+            <strong>Only run SABNEU on networks you own or administer, or where the person responsible has given you
+            permission.</strong> The app generates outbound connections from the device it runs on. On many corporate, school and
+            government networks, running diagnostic traffic without authorisation breaches the acceptable use policy, even when
+            the traffic itself is harmless.
+          </p>
+          <p>
+            You are responsible for having that permission. Obtaining it is not something the app can check or do for you.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>5. Results Are Diagnostics, Not Guarantees</h2>
+          <p>
+            SABNEU reports what it observed from one device, on one network, at one moment. It cannot tell you that a deployment
+            will succeed.
+          </p>
+          <p>
+            A <strong>pass</strong> means the app reached that host at that time. It does not mean the service will stay reachable,
+            that every device on the network will behave the same way, that a proxy or firewall will treat production traffic
+            identically, or that the deployment will work. A <strong>failure or warning</strong> may equally reflect a temporary
+            outage, a slow link, a captive portal, rate limiting, or a vendor change the app does not yet know about.
+          </p>
+          <p>
+            Use the results as evidence to investigate, alongside your own testing and your vendors' guidance. <strong>Do not
+            treat them as the sole basis for a deployment decision, a change window, a purchase, or a commitment to a
+            customer.</strong> Judging what the results mean for your environment remains your professional responsibility.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>6. The Endpoint Catalog</h2>
+          <p>
+            The list of hosts and ports the app tests is compiled from documentation published by Apple, Jamf and Microsoft. Those
+            vendors change their published endpoints without notice, and we do not control what they publish or when. The catalog
+            may therefore be incomplete, out of date, or include a host your particular configuration does not need.
+          </p>
+          <p>
+            The app can download an updated catalog so the list can track vendor documentation between app releases. That update
+            contains hostnames and port numbers only. It is configuration data: it downloads no executable code, and it does not
+            change what the app does or how it looks. You can continue using the app without updating the catalog.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>7. No Affiliation with Apple, Jamf or Microsoft</h2>
+          <p>
+            SABNEU is an independent tool from Your IT Solution. It is not made, endorsed, certified or supported by Apple Inc.,
+            JAMF Software, LLC, or Microsoft Corporation. Their names and product names are used only to describe which documented
+            services the app tests, and remain the trademarks of their respective owners.
+          </p>
+          <p>
+            Nothing the app reports is a statement by those companies, and this app does not change any agreement you have
+            with them.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>8. Your Data</h2>
+          <p>
+            SABNEU has no accounts and no servers that hold your data. Evaluation history and exported reports stay on your device
+            until you delete them or share them yourself. Note that a report records the hostnames tested and, if you asked for it,
+            the Wi-Fi network name &mdash; so decide who you send it to. The
+            <a href="sab-neu-privacy.html">privacy policy</a> explains how data is handled.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>9. Price</h2>
+          <p>
+            SABNEU is free. There are no in-app purchases, no subscription and no advertising. Your mobile operator may charge for
+            the data the app uses when it runs its checks.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>10. Updates</h2>
+          <p>
+            Updates may fix faults, add checks, or change or remove existing ones. We do not promise to keep the app available, to
+            keep testing any particular endpoint, or to support every future version of iOS, iPadOS, macOS or Android.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>11. Disclaimer of Warranties</h2>
+          <p>
+            To the extent the law allows, the app is provided "as is" and "as available", without warranties of any kind. We do not
+            warrant that the app is free from errors, that its catalog is complete or current, that it will detect every network
+            problem, or that a result it reports is correct for your environment.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>12. Limitation of Liability</h2>
+          <p>
+            To the extent the law allows, Your IT Solution is not liable for indirect or consequential loss arising from the use of
+            the app or from reliance on its results &mdash; including a failed or delayed deployment, lost working time, the cost of
+            a change window or site visit, lost income, or loss of contracts or goodwill.
+          </p>
+          <p>
+            Nothing in these terms limits liability that cannot be limited by law, or takes away rights you have as a consumer in
+            the country where you live.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>13. Ending Your Use</h2>
+          <p>
+            You can stop at any time by deleting the app.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>14. Governing Law</h2>
+          <p>
+            These terms are governed by the laws of Denmark, and disputes are settled by the Danish courts. If you are a consumer,
+            you keep the protection of the mandatory rules in the country where you live, and any right you have to bring a case
+            there.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>15. Changes to These Terms</h2>
+          <p>
+            We may change these terms. The new version will be posted at this address with a new date.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>16. Contact</h2>
+          <p>
+            Questions about these terms: <a href="mailto:support@youritsolution.dk?subject=SABNEU%20Terms">support@youritsolution.dk</a>
+          </p>
+          <p>
+            <strong>your-IT-solution</strong> (Your IT Solution)<br>2840 Holte, Denmark<br>CVR no. 32991564
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Your IT Solution. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="support.html">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
