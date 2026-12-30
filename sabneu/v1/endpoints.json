@@ -1,0 +1,3776 @@
+{
+  "catalogVersion": "2026.12.30",
+  "generatedAt": "2026-11-19T00:00:00Z",
+  "sourceRefs": [
+    "https://support.apple.com/101555",
+    "https://support.apple.com/102266",
+    "https://support.apple.com/103229",
+    "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+    "https://learn.jamf.com/r/en-US/jamf-school-documentation/Firewall_Ports_IP_Addresses_and_URLs_Used_by_Jamf_School",
+    "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+    "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+    "https://learn.microsoft.com/en-us/entra/identity/devices/plan-device-deployment#network-requirements-for-device-registration-with-microsoft-entra"
+  ],
+  "categories": [
+    {
+      "id": "apple_network_services",
+      "displayName": "Apple Network Services",
+      "topics": [
+        {
+          "id": "apns_daemon",
+          "displayName": "APNs Provider Connectivity",
+          "endpoints": [
+            {
+              "id": "api-push-apple-com-443",
+              "host": "api.push.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Production APNs endpoint for provider servers that send notifications to devices.",
+              "criticality": "info",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-push-apple-com-2197",
+              "host": "api.push.apple.com",
+              "port": 2197,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Alternate APNs port for provider servers that send notifications to devices.",
+              "criticality": "info",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "push_5223",
+          "displayName": "Push Notifications (5223)",
+          "endpoints": [
+            {
+              "id": "1-courier-push-apple-com-5223",
+              "host": "1-courier.push.apple.com",
+              "port": 5223,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Preferred APNs courier port for persistent device push connections. The report assesses the sampled ports together.",
+              "criticality": "warning",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/102266",
+              "wildcardSample": "*.push.apple.com"
+            },
+            {
+              "id": "25-courier-push-apple-com-5223",
+              "host": "25-courier.push.apple.com",
+              "port": 5223,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Preferred APNs courier port for persistent device push connections. The report assesses the sampled ports together.",
+              "criticality": "warning",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/102266",
+              "wildcardSample": "*.push.apple.com"
+            },
+            {
+              "id": "50-courier-push-apple-com-5223",
+              "host": "50-courier.push.apple.com",
+              "port": 5223,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Preferred APNs courier port for persistent device push connections. The report assesses the sampled ports together.",
+              "criticality": "warning",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/102266",
+              "wildcardSample": "*.push.apple.com"
+            }
+          ]
+        },
+        {
+          "id": "push_443",
+          "displayName": "Push Notifications (443)",
+          "endpoints": [
+            {
+              "id": "1-courier-push-apple-com-443",
+              "host": "1-courier.push.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "APNs courier fallback when TCP 5223 is unavailable. This probe checks TCP reachability.",
+              "criticality": "warning",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/102266",
+              "wildcardSample": "*.push.apple.com"
+            },
+            {
+              "id": "25-courier-push-apple-com-443",
+              "host": "25-courier.push.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "APNs courier fallback when TCP 5223 is unavailable. This probe checks TCP reachability.",
+              "criticality": "warning",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/102266",
+              "wildcardSample": "*.push.apple.com"
+            },
+            {
+              "id": "50-courier-push-apple-com-443",
+              "host": "50-courier.push.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "APNs courier fallback when TCP 5223 is unavailable. This probe checks TCP reachability.",
+              "criticality": "warning",
+              "profiles": [
+                "apns",
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/102266",
+              "wildcardSample": "*.push.apple.com"
+            }
+          ]
+        },
+        {
+          "id": "device_setup",
+          "displayName": "Device Setup",
+          "endpoints": [
+            {
+              "id": "albert-apple-com-443",
+              "host": "albert.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Device activation. Setup Assistant cannot complete without it.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "captive-apple-com-80",
+              "host": "captive.apple.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Internet connectivity validation for networks that use captive portals (HTTP).",
+              "criticality": "info",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "captive-apple-com-443",
+              "host": "captive.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Internet connectivity validation for networks that use captive portals (HTTPS).",
+              "criticality": "info",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "humb-apple-com-443",
+              "host": "humb.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Device enrollment during setup.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gs-apple-com-443",
+              "host": "gs.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Activation and Internet Recovery support service.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "static-ips-apple-com-443",
+              "host": "static.ips.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Static IP lookup service used during setup.",
+              "criticality": "info",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "sq-device-apple-com-443",
+              "host": "sq-device.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "eSIM activation.",
+              "criticality": "info",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "tbsc-apple-com-443",
+              "host": "tbsc.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "bridgeOS updates (Mac with Apple silicon / T2).",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "network_time",
+          "displayName": "Network Time (NTP)",
+          "endpoints": [
+            {
+              "id": "time-apple-com-123",
+              "host": "time.apple.com",
+              "port": 123,
+              "probe": "ntp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Used by devices to set their date and time. Correct time is required for TLS certificate validation; blocked time service breaks enrollment.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "time-ios-apple-com-123",
+              "host": "time-ios.apple.com",
+              "port": 123,
+              "probe": "ntp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Used by devices to set their date and time.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "time-macos-apple-com-123",
+              "host": "time-macos.apple.com",
+              "port": 123,
+              "probe": "ntp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Used by devices to set their date and time (macOS).",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "device_management",
+          "displayName": "Device Management",
+          "endpoints": [
+            {
+              "id": "mdmenrollment-apple-com-443",
+              "host": "mdmenrollment.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Device management services to upload enrollment profiles used by clients enrolling through Device Enrollment in Apple School Manager or Apple Business, and to look up devices and accounts.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "deviceenrollment-apple-com-443",
+              "host": "deviceenrollment.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "DEP provisional enrollment.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "iprofiles-apple-com-443",
+              "host": "iprofiles.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Hosts enrollment profiles used when devices enroll in Apple School Manager or Apple Business through Device Enrollment.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gdmf-apple-com-443",
+              "host": "gdmf.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Used by a device management service to identify which software updates are available to devices that use managed software updates.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "software_updates",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "identity-apple-com-443",
+              "host": "identity.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "APNs certificate request portal.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "deviceservices-external-apple-com-443",
+              "host": "deviceservices-external.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Used by a device management service to disable Activation Lock on managed devices.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "axm-servicediscovery-apple-com-443",
+              "host": "axm-servicediscovery.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Service discovery for account-driven enrollments.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "data-appattest-apple-com-443",
+              "host": "data.appattest.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Managed device attestation; also app validation and Touch ID / Face ID authentication for websites.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.appattest.apple.com"
+            },
+            {
+              "id": "setup-icloud-com-443",
+              "host": "setup.icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Required to log in to a Managed Apple Account on Shared iPad.",
+              "criticality": "warning",
+              "profiles": [
+                "asm",
+                "abm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "vpp-itunes-apple-com-443",
+              "host": "vpp.itunes.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Device management services to perform operations related to Apps and Books, like assigning or revoking licenses on a device.",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "abm_asm",
+          "displayName": "Apple School Manager and Apple Business",
+          "endpoints": [
+            {
+              "id": "business-apple-com-443",
+              "host": "business.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple Business.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "abe",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.business.apple.com"
+            },
+            {
+              "id": "school-apple-com-443",
+              "host": "school.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple School Manager.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.school.apple.com"
+            },
+            {
+              "id": "api-ent-apple-com-443",
+              "host": "api.ent.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apps and Books (Apple Business).",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "abe",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-edu-apple-com-443",
+              "host": "api.edu.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apps and Books (Apple School Manager).",
+              "criticality": "warning",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-business-apple-com-443",
+              "host": "api-business.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple Business API.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "abe",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-school-apple-com-443",
+              "host": "api-school.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple School Manager API.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "vertexsmb-com-443",
+              "host": "vertexsmb.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Validating tax-exempt status.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.vertexsmb.com"
+            },
+            {
+              "id": "statici-icloud-com-443",
+              "host": "statici.icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Device icons in Apple Business/School Manager.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "upload-appleschoolcontent-com-22",
+              "host": "upload.appleschoolcontent.com",
+              "port": 22,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "SFTP uploads for Apple School Manager SIS / roster data.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "ws-ee-maidsvc-icloud-com-443",
+              "host": "ws-ee-maidsvc.icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Managed Apple Account user lookup service.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "www-apple-com-443",
+              "host": "www.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Fonts for certain languages; also a baseline check that Apple domains resolve via DNS and are reachable over HTTPS.",
+              "criticality": "info",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "claris_connect",
+          "displayName": "Claris Connect",
+          "endpoints": [
+            {
+              "id": "connect-claris-com-443",
+              "host": "connect.claris.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Claris Connect — used by some Apple School Manager SIS / roster integrations.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "console-claris-com-443",
+              "host": "console.claris.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Claris Connect console.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "my-claris-com-443",
+              "host": "my.claris.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Claris account portal.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "www-ifmcloud-com-443",
+              "host": "www.ifmcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Claris Connect (ifmcloud) service.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-global-ifmcloud-com-443",
+              "host": "api-global.ifmcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Claris Connect global API.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-cp-global-ifmcloud-com-443",
+              "host": "api-cp-global.ifmcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Claris Connect control-plane API.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "ocsp-comodoca-com-80",
+              "host": "ocsp.comodoca.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Claris Connect certificate validation (Comodo OCSP).",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "crl-comodoca-com-80",
+              "host": "crl.comodoca.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Claris Connect certificate validation (Comodo CRL).",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": null
+            },
+            {
+              "id": "ocsp-rootca1-amazontrust-com-80",
+              "host": "ocsp.rootca1.amazontrust.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Claris Connect certificate validation (Amazon Trust OCSP).",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": "ocsp.*.amazontrust.com"
+            },
+            {
+              "id": "crl-rootca1-amazontrust-com-80",
+              "host": "crl.rootca1.amazontrust.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Claris Connect certificate validation (Amazon Trust CRL).",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.claris.com/s/article/Host-and-port-list-to-be-accessible",
+              "wildcardSample": "crl.*.amazontrust.com"
+            }
+          ]
+        },
+        {
+          "id": "apple_business_essentials",
+          "displayName": "Apple Business Device Management",
+          "endpoints": [
+            {
+              "id": "axm-adm-enroll-apple-com-443",
+              "host": "axm-adm-enroll.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "DEP enrollment server.",
+              "criticality": "warning",
+              "profiles": [
+                "abe",
+                "abm",
+                "asm",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "axm-adm-mdm-apple-com-443",
+              "host": "axm-adm-mdm.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Device management service.",
+              "criticality": "warning",
+              "profiles": [
+                "abe",
+                "abm",
+                "asm",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "axm-adm-scep-apple-com-443",
+              "host": "axm-adm-scep.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "SCEP (certificate) server.",
+              "criticality": "warning",
+              "profiles": [
+                "abe",
+                "abm",
+                "asm",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "axm-app-apple-com-443",
+              "host": "axm-app.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "View and manage apps and devices.",
+              "criticality": "warning",
+              "profiles": [
+                "abe",
+                "abm",
+                "asm",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "cdn-apple-mapkit-com-443",
+              "host": "cdn.apple-mapkit.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "View the location of devices in Managed Lost Mode.",
+              "criticality": "info",
+              "profiles": [
+                "abe",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.apple-mapkit.com"
+            },
+            {
+              "id": "icons-axm-usercontent-apple-com-443",
+              "host": "icons.axm-usercontent-apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Custom package icons.",
+              "criticality": "info",
+              "profiles": [
+                "abe",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "classroom_schoolwork",
+          "displayName": "Classroom and Schoolwork",
+          "endpoints": [
+            {
+              "id": "ws-school-apple-com-443",
+              "host": "ws.school.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Classroom and Schoolwork class roster service.",
+              "criticality": "warning",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "play-itunes-apple-com-443",
+              "host": "play.itunes.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Classroom and Schoolwork device verification.",
+              "criticality": "warning",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "s-mzstatic-com-443",
+              "host": "s.mzstatic.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Classroom and Schoolwork device verification.",
+              "criticality": "info",
+              "profiles": [
+                "asm",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "cls-ingest-itunes-apple-com-443",
+              "host": "cls-ingest.itunes.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Schoolwork handout service.",
+              "criticality": "warning",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "cls-iosclient-itunes-apple-com-443",
+              "host": "cls-iosclient.itunes.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Schoolwork handout service.",
+              "criticality": "warning",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "pg-bootstrap-itunes-apple-com-443",
+              "host": "pg-bootstrap.itunes.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Schoolwork handout service.",
+              "criticality": "warning",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "playgrounds-assets-cdn-apple-com-443",
+              "host": "playgrounds-assets-cdn.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Working Swift Playground assets sample. Apple's published singular name playground-assets-cdn.apple.com currently has no address records.",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "playgrounds-cdn-apple-com-443",
+              "host": "playgrounds-cdn.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Working Swift Playground content sample. Apple's published singular name playground-cdn.apple.com currently has no address records.",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "software_updates",
+          "displayName": "Software Updates",
+          "endpoints": [
+            {
+              "id": "mesu-apple-com-443",
+              "host": "mesu.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Hosts software update catalogs.",
+              "criticality": "blocker",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "appldnld-apple-com-80",
+              "host": "appldnld.apple.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "iOS, iPadOS, and watchOS updates.",
+              "criticality": "warning",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "updates-cdn-apple-com-443",
+              "host": "updates.cdn-apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Software update downloads.",
+              "criticality": "warning",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "updates-http-cdn-apple-com-80",
+              "host": "updates-http.cdn-apple.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Software update downloads (HTTP).",
+              "criticality": "warning",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gg-apple-com-443",
+              "host": "gg.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "iOS, iPadOS, tvOS, watchOS, and macOS updates. Reachability only — served via a CDN that does not present a standard web certificate (MEU does not cert-check it).",
+              "criticality": "warning",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gsra-apple-com-443",
+              "host": "gsra.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "OS updates for additional components.",
+              "criticality": "warning",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "xp-apple-com-443",
+              "host": "xp.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "XProtect / XProtectRemediator updates and App Store telemetry.",
+              "criticality": "warning",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "fcs-keys-pub-prod-cdn-apple-com-443",
+              "host": "fcs-keys-pub-prod.cdn-apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Tethered OS installation.",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "wkms-public-apple-com-443",
+              "host": "wkms-public.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Tethered OS installation.",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gdmf-ados-apple-com-443",
+              "host": "gdmf-ados.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Software update additional-component downloads.",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "configuration-apple-com-443",
+              "host": "configuration.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Rosetta 2 updates (macOS).",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "swscan-apple-com-443",
+              "host": "swscan.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "macOS software updates (scan/catalog).",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "swdist-apple-com-443",
+              "host": "swdist.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "macOS software updates (distribution).",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "swcdn-apple-com-443",
+              "host": "swcdn.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "macOS software updates (CDN).",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "swdownload-apple-com-443",
+              "host": "swdownload.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "macOS software updates (downloads).",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "ig-apple-com-443",
+              "host": "ig.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "macOS updates. Reachability only — non-standard CDN certificate (MEU does not cert-check it).",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "skl-apple-com-443",
+              "host": "skl.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "macOS updates. Reachability only — non-standard CDN certificate (MEU does not cert-check it).",
+              "criticality": "info",
+              "profiles": [
+                "software_updates",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "oscdn-apple-com-443",
+              "host": "oscdn.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "macOS Recovery. Reachability only — non-standard CDN certificate (MEU does not cert-check it).",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "osrecovery-apple-com-443",
+              "host": "osrecovery.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "macOS Recovery.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "apps_content",
+          "displayName": "Apps and Additional Content",
+          "endpoints": [
+            {
+              "id": "apps-apple-com-443",
+              "host": "apps.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Store content such as apps, books, and music.",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.apps.apple.com"
+            },
+            {
+              "id": "itunes-apple-com-443",
+              "host": "itunes.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Store content such as apps, books, and music.",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.itunes.apple.com"
+            },
+            {
+              "id": "s1-mzstatic-com-443",
+              "host": "s1.mzstatic.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Store content such as apps, books, and music, and apps from websites and alternative marketplaces.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.mzstatic.com"
+            },
+            {
+              "id": "amp-api-apps-marketplace-apple-com-443",
+              "host": "amp-api.apps-marketplace.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Installing apps from websites and alternative marketplaces.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.apps-marketplace.apple.com"
+            },
+            {
+              "id": "ppq-apple-com-443",
+              "host": "ppq.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Enterprise (in-house) app validation. Reachability only — device-attestation certificate is not a standard web certificate (carries a critical extension that standard TLS validators reject).",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-apple-cloudkit-com-443",
+              "host": "api.apple-cloudkit.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "App notarization.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "token-safebrowsing-apple-443",
+              "host": "token.safebrowsing.apple",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Safari fraudulent website warnings.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "audiocontentdownload-apple-com-443",
+              "host": "audiocontentdownload.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "GarageBand / Logic downloadable content.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "devimages-cdn-apple-com-443",
+              "host": "devimages-cdn.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Xcode downloadable components.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "download-developer-apple-com-443",
+              "host": "download.developer.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Xcode downloadable components.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "sylvan-apple-com-443",
+              "host": "sylvan.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Aerial screen savers and wallpaper.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "carrier_updates",
+          "displayName": "Carrier Updates",
+          "endpoints": [
+            {
+              "id": "itunes-com-443",
+              "host": "itunes.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Carrier bundle update discovery.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "appldnld-apple-com-edgesuite-net-80",
+              "host": "appldnld.apple.com.edgesuite.net",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Cellular carrier bundle updates.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "content_caching",
+          "displayName": "Content Caching",
+          "endpoints": [
+            {
+              "id": "lcdn-locator-apple-com-443",
+              "host": "lcdn-locator.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Content caching locator service.",
+              "criticality": "info",
+              "profiles": [
+                "content_caching",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "lcdn-registration-apple-com-443",
+              "host": "lcdn-registration.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Content caching server registration.",
+              "criticality": "info",
+              "profiles": [
+                "content_caching",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "serverstatus-apple-com-443",
+              "host": "serverstatus.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Content caching client public-IP determination.",
+              "criticality": "info",
+              "profiles": [
+                "content_caching",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "suconfig-apple-com-80",
+              "host": "suconfig.apple.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Content caching configuration.",
+              "criticality": "info",
+              "profiles": [
+                "content_caching",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "xp-cdn-apple-com-443",
+              "host": "xp-cdn.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Content caching reporting.",
+              "criticality": "info",
+              "profiles": [
+                "content_caching",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "beta_updates",
+          "displayName": "Beta Updates",
+          "endpoints": [
+            {
+              "id": "bpapi-apple-com-443",
+              "host": "bpapi.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Beta update enrollment.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "cssubmissions-apple-com-443",
+              "host": "cssubmissions.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Used by Feedback Assistant to upload files.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "fba-apple-com-443",
+              "host": "fba.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Used by Feedback Assistant to file and view feedback.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "apple_diagnostics",
+          "displayName": "Apple Diagnostics",
+          "endpoints": [
+            {
+              "id": "diagassets-apple-com-443",
+              "host": "diagassets.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Used by Apple devices to help detect possible hardware issues.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "dns_resolution",
+          "displayName": "Domain Name System Resolution",
+          "endpoints": [
+            {
+              "id": "doh-dns-apple-com-443",
+              "host": "doh.dns.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Used for DNS over HTTPS (DoH).",
+              "criticality": "info",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "cert_validation",
+          "displayName": "Certificate Validation",
+          "endpoints": [
+            {
+              "id": "ocsp-apple-com-80",
+              "host": "ocsp.apple.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Apple OCSP responder — certificate revocation checks.",
+              "criticality": "blocker",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "ocsp2-apple-com-443",
+              "host": "ocsp2.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple OCSP responder (secondary).",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "crl-apple-com-80",
+              "host": "crl.apple.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Apple certificate revocation lists.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "certs-apple-com-443",
+              "host": "certs.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple certificate distribution and validation.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "valid-apple-com-443",
+              "host": "valid.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple certificate validation.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "ocsp-digicert-com-80",
+              "host": "ocsp.digicert.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "DigiCert OCSP responder (Apple uses DigiCert-issued certs).",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "crl3-digicert-com-80",
+              "host": "crl3.digicert.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "DigiCert CRL distribution point.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "crl4-digicert-com-80",
+              "host": "crl4.digicert.com",
+              "port": 80,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "DigiCert CRL distribution point.",
+              "criticality": "warning",
+              "profiles": [
+                "mdm_core",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "apple_account",
+          "displayName": "Apple Account",
+          "endpoints": [
+            {
+              "id": "account-apple-com-443",
+              "host": "account.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple Account authentication in Settings.",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "appleid-cdn-apple-com-443",
+              "host": "appleid.cdn-apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple Account authentication in Settings and System Preferences (CDN).",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "idmsa-apple-com-443",
+              "host": "idmsa.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple identity / authentication service (sign-in, federation).",
+              "criticality": "warning",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gsa-apple-com-443",
+              "host": "gsa.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Grand Slam authentication support service.",
+              "criticality": "info",
+              "profiles": [
+                "abm",
+                "asm",
+                "abe",
+                "education",
+                "jamf_pro",
+                "jamf_school",
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "icloud",
+          "displayName": "iCloud",
+          "endpoints": [
+            {
+              "id": "probe-icloud-com-443",
+              "host": "probe.icloud.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "iCloud connection testing. Reachability only — Apple's relay edge refuses generic TLS handshakes.",
+              "criticality": "warning",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "pong-icloud-com-443",
+              "host": "pong.icloud.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "iCloud connection testing. Reachability only — Apple's relay edge refuses generic TLS handshakes. Note: MEU classifies an unreachable result here as a deployment blocker, but it is frequently unreachable even on healthy networks.",
+              "criticality": "warning",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gateway-icloud-com-443",
+              "host": "gateway.icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud gateway / CloudKit content.",
+              "criticality": "warning",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "icloud-com-443",
+              "host": "icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud web services.",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.icloud.com"
+            },
+            {
+              "id": "api-icloud-apple-com-443",
+              "host": "api.icloud.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud services.",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.icloud.apple.com"
+            },
+            {
+              "id": "cvws-icloud-content-com-443",
+              "host": "cvws.icloud-content.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud content (CloudKit web services).",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.icloud-content.com"
+            },
+            {
+              "id": "cdn-apple-cloudkit-com-443",
+              "host": "cdn.apple-cloudkit.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud services (CloudKit CDN).",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.apple-cloudkit.com"
+            },
+            {
+              "id": "cdn-apple-livephotoskit-com-443",
+              "host": "cdn.apple-livephotoskit.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud services (Live Photos).",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.apple-livephotoskit.com"
+            },
+            {
+              "id": "friend-gc-apple-com-443",
+              "host": "friend.gc.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud services (Game Center).",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.gc.apple.com"
+            },
+            {
+              "id": "publish-iwork-apple-com-443",
+              "host": "publish.iwork.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iWork document collaboration and publishing.",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.iwork.apple.com"
+            },
+            {
+              "id": "metrics-icloud-com-443",
+              "host": "metrics.icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud device diagnostics.",
+              "criticality": "info",
+              "profiles": [
+                "education",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "mask-api-icloud-com-443",
+              "host": "mask-api.icloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "iCloud Private Relay.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "mask-h2-icloud-com-443",
+              "host": "mask-h2.icloud.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "iCloud Private Relay HTTP/2 fallback (TCP 443, reachability only). Apple also lists mask.icloud.com on UDP 443, which this probe does not test.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "apple-native-relay-apple-com-443",
+              "host": "apple-native-relay.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "RCS messaging relay. Reachability only — non-standard certificate (MEU does not cert-check it).",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "gateway-fe2-apple-dns-net-443",
+              "host": "gateway.fe2.apple-dns.net",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "DNS backbone for iCloud services. Reachability only — sample host for *.apple-dns.net (current CNAME target of gateway.icloud.com).",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.apple-dns.net"
+            }
+          ]
+        },
+        {
+          "id": "intelligence_siri_search",
+          "displayName": "Apple Intelligence, Siri and Search",
+          "endpoints": [
+            {
+              "id": "guzzoni-apple-com-443",
+              "host": "guzzoni.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Siri and dictation requests.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-smoot-apple-com-443",
+              "host": "api.smoot.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Search services, including Siri, Spotlight, Lookup, Safari, News, Messages, and Music.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": "*.smoot.apple.com"
+            },
+            {
+              "id": "apple-relay-apple-com-443",
+              "host": "apple-relay.apple.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Apple Intelligence Extensions. Reachability only — Private Relay endpoint does not present a standard TLS certificate (sends a TLS alert to a normal handshake).",
+              "criticality": "info",
+              "profiles": [
+                "pcc",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "apple-relay-cloudflare-com-443",
+              "host": "apple-relay.cloudflare.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Private Cloud Compute relay (Cloudflare).",
+              "criticality": "info",
+              "profiles": [
+                "pcc",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "cp4-cloudflare-com-443",
+              "host": "cp4.cloudflare.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Private Cloud Compute relay (Cloudflare cp4).",
+              "criticality": "info",
+              "profiles": [
+                "pcc",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "apple-relay-fastly-edge-com-443",
+              "host": "apple-relay.fastly-edge.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Private Cloud Compute relay (Fastly).",
+              "criticality": "info",
+              "profiles": [
+                "pcc",
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "associated_domains",
+          "displayName": "Associated Domains",
+          "endpoints": [
+            {
+              "id": "app-site-association-cdn-apple-com-443",
+              "host": "app-site-association.cdn-apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple Associated Domains CDN for SSO plug-in verification and universal links.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+              "wildcardSample": null
+            },
+            {
+              "id": "app-site-association-networking-apple-443",
+              "host": "app-site-association.networking.apple",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Apple Associated Domains CDN for SSO plug-in verification and universal links.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "tap_to_pay",
+          "displayName": "Tap to Pay on iPhone",
+          "endpoints": [
+            {
+              "id": "pos-device-apple-com-443",
+              "host": "pos-device.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Tap to Pay on iPhone device service.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "iphonesubmissions-apple-com-443",
+              "host": "iphonesubmissions.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Optional Tap to Pay analytics sharing.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "id_verifier",
+          "displayName": "ID Verifier on iPhone",
+          "endpoints": [
+            {
+              "id": "smp-device-content-apple-com-443",
+              "host": "smp-device-content.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "ID Verifier on iPhone device content.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "idv-cdn-apple-com-443",
+              "host": "idv.cdn-apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "ID Verifier on iPhone CDN.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            },
+            {
+              "id": "idv-prod1-apple-com-443",
+              "host": "idv-prod1.apple.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "ID Verifier on iPhone service.",
+              "criticality": "info",
+              "profiles": [
+                "full"
+              ],
+              "referenceUrl": "https://support.apple.com/101555",
+              "wildcardSample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jamf",
+      "displayName": "Jamf",
+      "topics": [
+        {
+          "id": "jamf_platform",
+          "displayName": "Jamf Account & Platform",
+          "endpoints": [
+            {
+              "id": "account-jamf-com-443",
+              "host": "account.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Account sign-in (all Jamf products).",
+              "criticality": "warning",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "idpcs-jamf-com-443",
+              "host": "idpcs.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf single sign-on (SSO) service.",
+              "criticality": "warning",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "account-cdn-jamf-com-443",
+              "host": "account-cdn.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Account content delivery.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "cdn-mfe-jamf-io-443",
+              "host": "cdn.mfe.jamf.io",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf web console assets.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "api-apigw-jamf-com-443",
+              "host": "api.apigw.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf platform API gateway.",
+              "criticality": "warning",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "us-apigw-jamf-com-443",
+              "host": "us.apigw.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf platform API gateway for the US region.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "eu-apigw-jamf-com-443",
+              "host": "eu.apigw.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf platform API gateway for the EU region.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            },
+            {
+              "id": "apac-apigw-jamf-com-443",
+              "host": "apac.apigw.jamf.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf platform API gateway for the Asia-Pacific region.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "jamf_pro",
+          "displayName": "Jamf Pro",
+          "endpoints": [
+            {
+              "id": "packages-soup-services-jamfcloud-com-443",
+              "host": "packages.soup.services.jamfcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Self Service+ packages; also a reachability sample for *.jamfcloud.com — your own Jamf Pro instance is yourorg.jamfcloud.com.",
+              "criticality": "warning",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-domains-safelist-reference/Jamf_Domains_Safelist_Reference",
+              "wildcardSample": "*.jamfcloud.com"
+            },
+            {
+              "id": "ics-services-jamfcloud-com-443",
+              "host": "ics.services.jamfcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Icon Service for Self Service on managed devices.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Items_Available_to_Users_in_Jamf_Self_Service_for_iOS",
+              "wildcardSample": null
+            },
+            {
+              "id": "d3vkdkwvc3vitl-cloudfront-net-443",
+              "host": "d3vkdkwvc3vitl.cloudfront.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Cloud Distribution Service download CDN for US East.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-ip-address-list/Jamf_Public_IP_Address_List",
+              "wildcardSample": null
+            },
+            {
+              "id": "d1590uekmzbnci-cloudfront-net-443",
+              "host": "d1590uekmzbnci.cloudfront.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Cloud Distribution Service download CDN for Frankfurt.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-ip-address-list/Jamf_Public_IP_Address_List",
+              "wildcardSample": null
+            },
+            {
+              "id": "d2zt4v5bo59xg8-cloudfront-net-443",
+              "host": "d2zt4v5bo59xg8.cloudfront.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Cloud Distribution Service download CDN for London.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-ip-address-list/Jamf_Public_IP_Address_List",
+              "wildcardSample": null
+            },
+            {
+              "id": "d3zqyxnkgrm1p-cloudfront-net-443",
+              "host": "d3zqyxnkgrm1p.cloudfront.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Cloud Distribution Service download CDN for Sydney.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-ip-address-list/Jamf_Public_IP_Address_List",
+              "wildcardSample": null
+            },
+            {
+              "id": "d1keoc0lihzxgs-cloudfront-net-443",
+              "host": "d1keoc0lihzxgs.cloudfront.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf Cloud Distribution Service download CDN for Tokyo.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-ip-address-list/Jamf_Public_IP_Address_List",
+              "wildcardSample": null
+            },
+            {
+              "id": "appinstallers-packages-services-jamfcloud-com-443",
+              "host": "appinstallers-packages.services.jamfcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf App Installers — application downloads to managed computers.",
+              "criticality": "warning",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/technical-articles/Network_Ports_Used_by_Jamf_Pro",
+              "wildcardSample": null
+            },
+            {
+              "id": "sentry-pub-jamf-build-443",
+              "host": "sentry.pub.jamf.build",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf crash logging and anonymized usage statistics from managed computers.",
+              "criticality": "info",
+              "profiles": [
+                "jamf_pro",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/technical-articles/Network_Ports_Used_by_Jamf_Pro",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "jamf_school",
+          "displayName": "Jamf School",
+          "endpoints": [
+            {
+              "id": "school-jamfcloud-com-443",
+              "host": "school.jamfcloud.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf School service. Your own instance is schoolname.jamfcloud.com — *.jamfcloud.com must be allowed.",
+              "criticality": "blocker",
+              "profiles": [
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-school-documentation/URLs_to_Safelist",
+              "wildcardSample": "*.jamfcloud.com"
+            },
+            {
+              "id": "jamfschool-com-443",
+              "host": "jamfschool.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Jamf School domain — Jamf requires it safelisted alongside school.jamfcloud.com.",
+              "criticality": "warning",
+              "profiles": [
+                "jamf_school",
+                "full"
+              ],
+              "referenceUrl": "https://learn.jamf.com/r/en-US/jamf-school-documentation/URLs_to_Safelist",
+              "wildcardSample": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft_intune",
+      "displayName": "Microsoft Intune",
+      "topics": [
+        {
+          "id": "intune_service",
+          "displayName": "Intune Service",
+          "endpoints": [
+            {
+              "id": "manage-microsoft-com-443",
+              "host": "manage.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Intune client and host service (with *.manage.microsoft.com and *.dm.microsoft.com). Microsoft: SSL inspection is not supported for these hosts.",
+              "criticality": "blocker",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": "*.manage.microsoft.com"
+            },
+            {
+              "id": "enterpriseenrollment-manage-microsoft-com-443",
+              "host": "enterpriseenrollment.manage.microsoft.com",
+              "port": 443,
+              "probe": "tcp",
+              "expect": [
+                "reachable"
+              ],
+              "purpose": "Intune device enrollment. Reachability only — the certificate served on this name is issued for Microsoft's regional enrollment hosts.",
+              "criticality": "blocker",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            },
+            {
+              "id": "portal-manage-microsoft-com-443",
+              "host": "portal.manage.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Intune Company Portal website.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            },
+            {
+              "id": "macsidecareu-manage-microsoft-com-443",
+              "host": "macsidecareu.manage.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Intune app and script deployments on macOS for tenants in Europe.",
+              "criticality": "info",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            },
+            {
+              "id": "macsidecar-manage-microsoft-com-443",
+              "host": "macsidecar.manage.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Intune app and script deployments on macOS for tenants in North America.",
+              "criticality": "info",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            },
+            {
+              "id": "macsidecarap-manage-microsoft-com-443",
+              "host": "macsidecarap.manage.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Intune app and script deployments on macOS for tenants in Asia Pacific.",
+              "criticality": "info",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            }
+          ]
+        },
+        {
+          "id": "intune_auth",
+          "displayName": "Microsoft Authentication",
+          "endpoints": [
+            {
+              "id": "login-microsoftonline-com-443",
+              "host": "login.microsoftonline.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra sign-in for enrollment, Company Portal, and Platform SSO tokens.",
+              "criticality": "blocker",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+              "wildcardSample": null
+            },
+            {
+              "id": "graph-microsoft-com-443",
+              "host": "graph.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Graph API.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            },
+            {
+              "id": "graph-windows-net-443",
+              "host": "graph.windows.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra ID Graph (legacy).",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints",
+              "wildcardSample": null
+            },
+            {
+              "id": "enterpriseregistration-windows-net-443",
+              "host": "enterpriseregistration.windows.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra device registration for Platform SSO and other enrollment flows.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/plan-device-deployment#network-requirements-for-device-registration-with-microsoft-entra",
+              "wildcardSample": null
+            },
+            {
+              "id": "certauth-enterpriseregistration-windows-net-443",
+              "host": "certauth.enterpriseregistration.windows.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra device registration with client-certificate authentication.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/plan-device-deployment#network-requirements-for-device-registration-with-microsoft-entra",
+              "wildcardSample": null
+            },
+            {
+              "id": "aadcdn-msauth-net-443",
+              "host": "aadcdn.msauth.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra ID sign-in page assets.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+              "wildcardSample": "*.msauth.net"
+            },
+            {
+              "id": "aadcdn-msftauth-net-443",
+              "host": "aadcdn.msftauth.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra ID sign-in page assets.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges",
+              "wildcardSample": "*.msftauth.net"
+            }
+          ]
+        },
+        {
+          "id": "platform_sso",
+          "displayName": "Microsoft Platform SSO",
+          "endpoints": [
+            {
+              "id": "login-microsoft-com-443",
+              "host": "login.microsoft.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft identity endpoint for Platform SSO token acquisition and refresh.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+              "wildcardSample": null
+            },
+            {
+              "id": "sts-windows-net-443",
+              "host": "sts.windows.net",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Entra security token service for Platform SSO.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+              "wildcardSample": null
+            },
+            {
+              "id": "config-edge-skype-com-443",
+              "host": "config.edge.skype.com",
+              "port": 443,
+              "probe": "tls",
+              "expect": [
+                "reachable",
+                "certValid"
+              ],
+              "purpose": "Microsoft Experimentation Configuration Service for SSO plug-in configuration.",
+              "criticality": "warning",
+              "profiles": [
+                "intune",
+                "psso",
+                "full"
+              ],
+              "referenceUrl": "https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension",
+              "wildcardSample": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SABNEU Support</title>
+  <meta name="description" content="Support for SABNEU, the network readiness tester for Apple device deployments.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Your IT Solution</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="support.html" aria-current="page">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="content-page">
+      <section class="page-hero">
+        <p class="eyebrow">SABNEU</p>
+        <h1>Support</h1>
+        <p class="lede">
+          SABNEU tests whether a network is ready for an Apple device deployment, checking the endpoints Apple, Jamf
+          and Microsoft publish for device management and giving you one verdict plus an action list for the network team.
+        </p>
+      </section>
+
+      <section class="page-grid">
+        <article class="content-card">
+          <h2>Running an Evaluation</h2>
+          <p>
+            Connect the device to the network you want to test, pick a profile, and tap Run Evaluation. Choose the
+            full catalog or a focused set such as Education, MDM Core, Apple Push, Software Updates, Jamf Pro, Jamf
+            School or Microsoft Intune.
+          </p>
+          <ul class="feature-list">
+            <li>Test from the same VLAN and Wi-Fi the devices will use</li>
+            <li>Enter your MDM instance name to include your own server</li>
+            <li>Export a PDF or share the action list from the report</li>
+          </ul>
+        </article>
+
+        <article class="content-card">
+          <h2>Reading the Verdict</h2>
+          <p>
+            <strong>Ready for deployment</strong> &mdash; no blocking endpoint failed.
+            <strong>At risk</strong> &mdash; non-critical endpoints failed; enrollment will probably work but some
+            feature will not.
+            <strong>Blocked</strong> &mdash; an endpoint that device enrollment depends on is unreachable, and the
+            report names the service.
+          </p>
+          <p>
+            When several hosts are reachable but present a rejected certificate, SABNEU flags likely SSL inspection
+            and lists the hosts that need an inspection exemption. That is the most common cause of a broken Apple
+            deployment.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Known Limitations</h2>
+          <ul class="feature-list">
+            <li>
+              <strong>probe.icloud.com and pong.icloud.com</strong> sit behind Apple's iCloud Private Relay edge,
+              which refuses a generic TLS handshake from any client. SABNEU checks only that port 443 is open to them.
+            </li>
+            <li>
+              <strong>enterpriseenrollment.manage.microsoft.com</strong> serves a certificate issued for Microsoft's
+              regional enrollment hosts, so it is checked for reachability only.
+            </li>
+            <li>
+              A captive portal or a proxy that intercepts HTTPS will make many hosts look broken. Check the device
+              and network panel at the top of the report first.
+            </li>
+          </ul>
+        </article>
+
+        <article class="content-card">
+          <h2>Endpoint Catalog</h2>
+          <p>
+            SABNEU tests only endpoints the vendors themselves publish. The catalog is versioned and can be refreshed
+            from Settings without updating the app.
+          </p>
+          <ul class="feature-list">
+            <li><a href="https://support.apple.com/101555">Apple: use Apple products on enterprise networks</a></li>
+            <li><a href="https://learn.jamf.com/en-US/bundle/technical-articles/page/Network_Ports_Used_by_Jamf_Pro.html">Jamf: network ports</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/intune/fundamentals/endpoints">Microsoft Intune: network endpoints</a></li>
+          </ul>
+        </article>
+
+        <article class="content-card">
+          <h2>Privacy</h2>
+          <p>
+            No account, no analytics, no data collection. Reports stay on your device until you share them.
+            See the <a href="sab-neu-privacy.html">SABNEU privacy policy</a>.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Contact</h2>
+          <p>
+            Support:
+            <a href="mailto:support@youritsolution.dk">support@youritsolution.dk</a>
+          </p>
+          <p>
+            Privacy:
+            <a href="mailto:privacy@youritsolution.dk">privacy@youritsolution.dk</a>
+          </p>
+          <p>Company: Your IT Solution</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Your IT Solution. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="support.html">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

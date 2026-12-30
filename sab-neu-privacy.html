@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SABNEU Privacy Policy</title>
+  <meta name="description" content="Privacy policy for SABNEU, the network readiness tester for Apple device deployments.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">Your IT Solution</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="content-page">
+      <section class="page-hero">
+        <p class="eyebrow">SABNEU</p>
+        <h1>Privacy Policy</h1>
+        <p class="lede">Effective date: December 30, 2026 &middot; Applies to SABNEU for iOS, iPadOS, macOS and Android</p>
+      </section>
+
+      <section class="page-grid page-grid-single">
+        <article class="content-card">
+          <h2>Overview</h2>
+          <p>
+            SABNEU is a network diagnostics tool for IT administrators. It tests whether a network is ready for an
+            Apple device deployment by checking the endpoints Apple, Jamf and Microsoft publish for device management.
+            This policy explains what the app does and does not do with data.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Data We Collect</h2>
+          <p>
+            <strong>None.</strong> SABNEU does not collect, store on our servers, or transmit any personal data.
+            There are no accounts, no analytics, no advertising, and no third-party trackers.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Network Connections</h2>
+          <p>
+            To do its job, SABNEU connects to the device-management endpoints published by Apple, Jamf and Microsoft
+            &mdash; for example Apple Push Notification service, device enrollment, software update and certificate
+            validation hosts, Jamf Cloud services, and Microsoft Intune and Entra ID hosts &mdash; purely to test
+            whether they are reachable from your current network. If you enter your own MDM instance hostname, the
+            app additionally probes that one host.
+          </p>
+          <p>
+            It sends no personal data in these connections and contacts only those documented hosts. It never scans
+            your local network and never enumerates other devices.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Catalog Updates</h2>
+          <p>
+            Vendors revise their published endpoint lists, so SABNEU can download an updated catalog from
+            <a href="https://youritsolution.dk/sabneu/v1/endpoints.json">youritsolution.dk</a>. That request carries
+            no identifying information and is a plain download of a public file. Catalog updates never change what the
+            app reports about you &mdash; only which hosts it tests.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Location Permission</h2>
+          <p>
+            SABNEU requests the location permission only to read the name (SSID) of the Wi-Fi network you are
+            currently connected to, and only when you ask it to. This is a requirement that iOS, macOS and Android
+            place on apps that read Wi-Fi identity.
+          </p>
+          <p>
+            The Wi-Fi name is shown on your device and included in reports you choose to create. It is processed
+            entirely on-device and never transmitted or stored off your device. SABNEU does not track or record your
+            geographic location.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Reports</h2>
+          <p>
+            Evaluation reports are stored locally on your device. When you export a report as a PDF or share a
+            summary, that share happens through your device's standard share sheet at your request. SABNEU does not
+            upload reports anywhere.
+          </p>
+        </article>
+
+        <article class="content-card">
+          <h2>Data Sharing</h2>
+          <p>We do not share any data with third parties, because we do not collect any.</p>
+        </article>
+
+        <article class="content-card">
+          <h2>Children</h2>
+          <p>SABNEU is a professional tool and is not directed at children.</p>
+        </article>
+
+        <article class="content-card">
+          <h2>Changes</h2>
+          <p>We may update this policy; material changes will be reflected by a new effective date.</p>
+        </article>
+
+        <article class="content-card">
+          <h2>Contact</h2>
+          <p>
+            Privacy contact:
+            <a href="mailto:privacy@youritsolution.dk">privacy@youritsolution.dk</a>
+          </p>
+          <p>
+            Website:
+            <a href="https://youritsolution.dk">https://youritsolution.dk</a>
+          </p>
+          <p>Company: Your IT Solution</p>
+        </article>
+
+        <article class="content-card">
+          <h2>Trademarks</h2>
+          <p>
+            SABNEU is an independent tool and is not affiliated with, endorsed by, or sponsored by Apple Inc., Jamf,
+            or Microsoft Corporation.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Your IT Solution. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="apps.html">Apps</a>
+        <a href="support.html">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
